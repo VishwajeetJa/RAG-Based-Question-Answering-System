@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+llama-index-llms-groq
+llama-index-embeddings-huggingface
+llama-index-vector-stores-faiss
+faiss-cpu
+slowapi
+python-multipart
