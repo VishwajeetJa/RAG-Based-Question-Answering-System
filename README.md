@@ -1,58 +1,113 @@
-🚀 High-Speed Hybrid RAG System
-This project is a high-performance Retrieval-Augmented Generation (RAG) system built with FastAPI. It is designed to process PDF documents and provide near-instant answers by leveraging a hybrid architecture of local embedding models and cloud-based LPU inference.
+# 🚀 High-Speed Hybrid RAG System
 
-🛠️ Technical Stack
-To optimize for both speed and privacy, I chose the following stack:
+> ⚡ Blazing-fast Retrieval-Augmented Generation (RAG) system built for speed, privacy, and scalability.
 
-LLM (Generation): Groq (Llama-3.1-8b-instant) — Utilizes LPU (Language Processing Unit) technology for sub-500ms response times.
+---
 
-Embeddings (Vectorization): HuggingFace (BAAI/bge-small-en-v1.5) — Locally hosted for data privacy and to reduce API cost.
+## 🌟 Overview
 
-Vector Store: FAISS (Facebook AI Similarity Search) — A high-performance library for efficient similarity search in 384-dimensional space.
+This project is a **high-performance RAG pipeline** designed to process PDF documents and deliver **near real-time, context-aware answers**. It combines **local embedding models** with **ultra-fast cloud inference** to achieve sub-second latency.
 
-API Framework: FastAPI — Chosen for its asynchronous capabilities and automatic Swagger UI documentation.
+### ✅ Key Benefits
+- 🔒 Data Privacy (local embeddings)
+- ⚡ Ultra-low latency responses (~400–600ms)
+- 💸 Reduced API costs
+- 📈 Scalable backend architecture
 
-Security: SlowAPI — Implemented rate-limiting to protect endpoints from abuse.
+---
 
-🏗️ System Architecture
-The system follows a standard RAG pipeline but is optimized for the "Developer Tier":
+## 🛠️ Tech Stack
 
-Document Ingestion: PDF files are uploaded via a multipart/form-data endpoint.
+- 🧠 **LLM (Generation):** Groq (Llama-3.1-8b-instant) — LPU-powered ultra-fast inference  
+- 🔎 **Embeddings:** HuggingFace (BAAI/bge-small-en-v1.5) — locally hosted  
+- 📦 **Vector Store:** FAISS — efficient similarity search  
+- ⚙️ **Backend:** FastAPI — async APIs with Swagger docs  
+- 🔐 **Security:** SlowAPI — rate limiting (5 req/min)
 
-Chunking: Documents are split using SentenceSplitter to maintain context.
+---
 
-Indexing: Text is converted to vectors locally and stored in a FlatL2 FAISS index.
+## 🏗️ Architecture
 
-Retrieval & Generation: Relevant context is retrieved and sent to Groq's cloud API for final answer synthesis.
+PDF Upload → Chunking → Local Embeddings → FAISS Index → Retrieval → Groq LLM → Response
 
-🚀 Setup & Installation
-Clone the Repository:
+### 🔄 Pipeline Breakdown
 
-Bash
-git clone https://github.com/VishwajeetJa/RAG-System-Internship.git
-cd RAG-System-Internship
-Install Dependencies:
+- 📄 **Document Ingestion:** Upload PDFs via API  
+- ✂️ **Chunking:** Context-aware splitting using SentenceSplitter  
+- 🔢 **Indexing:** Local embeddings stored in FAISS  
+- 🔍 **Retrieval:** Fetch relevant chunks  
+- 🧠 **Generation:** Groq synthesizes final answer  
 
-Bash
-pip install -r requirements.txt
-Environment Configuration:
+---
 
-Create a .env file from the .env.example template.
+## 🚀 Getting Started
 
-Add your GROQ_API_KEY.
+### 1️⃣ Clone the Repository
+git clone https://github.com/VishwajeetJa/RAG-System-Internship.git  
+cd RAG-System-Internship  
 
-Run the Application:
+### 2️⃣ Install Dependencies
+pip install -r requirements.txt  
 
-Bash
-python main.py
-🧪 Testing the API
-Once the server is running, you can access the interactive lab at: http://127.0.0.1:8000/docs
+### 3️⃣ Configure Environment
+cp .env.example .env  
 
-Use the /upload endpoint to send your PDF.
+Add your API key:  
+GROQ_API_KEY=your_api_key_here  
 
-Use the /ask endpoint to query the document.
+### 4️⃣ Run the Application
+python main.py  
 
-📈 Performance Highlights
-Average Latency: ~400ms - 600ms.
+---
 
-Scalability: Rate-limited at 5 requests/minute to ensure stability.
+## 🧪 API Testing
+
+Open Swagger UI:  
+http://127.0.0.1:8000/docs  
+
+### Endpoints:
+- POST /upload → Upload PDF  
+- POST /ask → Query document  
+
+---
+
+## 📈 Performance
+
+- ⚡ **Latency:** ~400–600 ms  
+- 🔁 **Rate Limit:** 5 requests/min  
+- 📊 **Optimized for real-time querying**
+
+---
+
+## 💡 Highlights
+
+✔️ Hybrid architecture (Local + Cloud)  
+✔️ Fast and scalable  
+✔️ Cost-efficient  
+✔️ Developer-friendly  
+
+---
+
+## 🔮 Future Improvements
+
+- 🔄 Streaming responses  
+- 🌐 Multi-document querying  
+- 📊 Dashboard UI  
+- ☁️ Cloud deployment (AWS/GCP)  
+
+---
+
+## 🤝 Contributing
+
+Feel free to fork the repo and submit PRs 🚀
+
+---
+
+## 📬 Contact
+
+**Vishwajeet Jadhav**  
+Open for opportunities and collaborations  
+
+---
+
+⭐ If you found this useful, don’t forget to star the repo!
